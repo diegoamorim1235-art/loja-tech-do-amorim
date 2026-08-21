@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Loja Tech do Diego</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: #0b0f19;
+      color: #f5f5f5;
+    }
+
+    header {
+      background: #050814;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #1b2238;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      font-size: 28px;
+      color: #00d4ff;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-text span {
+      color: #00d4ff;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .cart-summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .cart-summary span {
+      font-weight: 500;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 3fr 1.2fr;
+      gap: 24px;
+      padding: 24px 32px;
+    }
+
+    .products-section {
+      background: #0f1628;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 0 0 1px #1b2238;
+    }
+
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .products-header h2 {
+      font-size: 20px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .product-card {
+      background: #11182b;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #1b2238;
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .product-category {
+      font-size: 11px;
+      color: #9aa4c6;
+    }
+
+    .product-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: #00d4ff;
+    }
+
+    .product-actions {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-actions button {
+      border: none;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn-add {
+      background: #00d4ff;
+      color: #050814;
+    }
+
+    .btn-add:hover {
+      background: #11e0ff;
+    }
+
+    .btn-details {
+      background: transparent;
+      color: #9aa4c6;
+      border: 1px solid #29324a;
+    }
+
+    .cart-section {
+      background: #0f1628;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 0 0 1px #1b2238;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-section h2 {
+      font-size: 18px;
+    }
+
+    .cart-items {
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid #1b2238;
+      font-size: 13px;
+    }
+
+    .cart-item-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-item-name {
+      font-weight: 500;
+    }
+
+    .cart-item-price {
+      color: #00d4ff;
+      font-size: 12px;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cart-item-actions button {
+      border: none;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 11px;
+      cursor: pointer;
+      background: #29324a;
+      color: #f5f5f5;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .cart-total span:last-child {
+      color: #00d4ff;
+    }
+
+    .checkout-section {
+      margin-top: 12px;
+      background: #11182b;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid #1b2238;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .checkout-section h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pix-box {
+      background: #050814;
+      border-radius: 8px;
+      padding: 8px;
+      border: 1px solid #00d4ff33;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pix-key {
+      font-size: 12px;
+      word-break: break-all;
+      color: #00d4ff;
+    }
+
+    .pix-instructions {
+      font-size: 11px;
+      color: #9aa4c6;
+    }
+
+    .btn-finalize {
+      margin-top: 6px;
+      border: none;
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600;
+      background: #00d4ff;
+      color: #050814;
+    }
+
+    .btn-finalize:hover {
+      background: #11e0ff;
+    }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 32px;
+      font-size: 11px;
+      color: #9aa4c6;
+      border-top: 1px solid #1b2238;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">
+        Loja <span>Tech</span> do Diego
+      </span>
+    </a>
+    <div class="header-right">
+      <div class="cart-summary">
+        <span>Itens no carrinho:</span>
+        <span id="cart-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="products-section">
+      <div class="products-header">
+        <h2>Produtos em destaque</h2>
+        <span style="font-size:12px;color:#9aa4c6;">+100 itens gerados automaticamente</span>
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+    </section>
+
+    <aside class="cart-section">
+      <h2>Seu carrinho</h2>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total">R$ 0,00</span>
+      </div>
+
+      <div class="checkout-section">
+        <h3>Pagamento</h3>
+        <div class="payment-methods">
+          <div class="pix-box">
+            <strong>PIX (recomendado)</strong>
+            <div class="pix-key">
+              Chave PIX: diego.tech.loja@exemplo.com
+            </div>
+            <div class="pix-instructions">
+              1. Abra seu app do banco<br />
+              2. Escolha pagar via PIX<br />
+              3. Cole a chave acima<br />
+              4. Confirme o valor igual ao total do carrinho<br />
+              5. Envie o comprovante para o suporte da loja
+            </div>
+          </div>
+          <button class="btn-finalize" id="btn-finalize">
+            Finalizar pedido
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Loja Tech do Diego &copy; 2026 — Todos os direitos reservados. Este é um protótipo de loja com carrinho e área de PIX.
+  </footer>
+
+  <script>
+    // Geração automática de mais de 100 produtos
+    const categories = [
+      "Notebooks",
+      "Smartphones",
+      "Periféricos",
+      "Monitores",
+      "Áudio",
+      "Gaming",
+      "Armazenamento",
+      "Redes",
+      "Acessórios"
+    ];
+
+    const basePrices = [199.9, 299.9, 399.9, 499.9, 599.9, 799.9, 999.9, 1299.9, 1599.9];
+
+    const products = [];
+
+    let idCounter = 1;
+    for (let c = 0; c < categories.length; c++) {
+      for (let i = 1; i <= 14; i++) { // 9 categorias * 14 = 126 produtos
+        const price = basePrices[c] + i * 10;
+        products.push({
+          id: idCounter++,
+          name: `${categories[c]} Tech #${i}`,
+          category: categories[c],
+          price: price
+        });
+      }
+    }
+
+    const productsGrid = document.getElementById("products-grid");
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartCountEl = document.getElementById("cart-count");
+    const cartTotalEl = document.getElementById("cart-total");
+    const btnFinalize = document.getElementById("btn-finalize");
+
+    const cart = [];
+
+    function formatPrice(value) {
+      return "R$ " + value.toFixed(2).replace(".", ",");
+    }
+
+    function renderProducts() {
+      productsGrid.innerHTML = "";
+      products.forEach((product) => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        card.innerHTML = `
+          <div class="product-name">${product.name}</div>
+          <div class="product-category">${product.category}</div>
+          <div class="product-price">${formatPrice(product.price)}</div>
+          <div class="product-actions">
+            <button class="btn-add" data-id="${product.id}">Adicionar</button>
+            <button class="btn-details">Detalhes</button>
+          </div>
+        `;
+
+        productsGrid.appendChild(card);
+      });
+
+      // Eventos de adicionar
+      const addButtons = document.querySelectorAll(".btn-add");
+      addButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = parseInt(btn.getAttribute("data-id"), 10);
+          addToCart(id);
+        });
+      });
+    }
+
+    function addToCart(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      renderCart();
+    }
+
+    function removeFromCart(productId) {
+      const index = cart.findIndex((item) => item.id === productId);
+      if (index !== -1) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        removeFromCart(productId);
+      } else {
+        renderCart();
+      }
+    }
+
+    function renderCart() {
+      cartItemsEl.innerHTML = "";
+      let total = 0;
+      let count = 0;
+
+      cart.forEach((item) => {
+        total += item.price * item.qty;
+        count += item.qty;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        row.innerHTML = `
+          <div class="cart-item-info">
+            <span class="cart-item-name">${item.name}</span>
+            <span class="cart-item-price">${formatPrice(item.price)} x ${item.qty}</span>
+          </div>
+          <div class="cart-item-actions">
+            <button data-id="${item.id}" data-action="minus">-</button>
+            <button data-id="${item.id}" data-action="plus">+</button>
+            <button data-id="${item.id}" data-action="remove">x</button>
+          </div>
+        `;
+
+        cartItemsEl.appendChild(row);
+      });
+
+      cartCountEl.textContent = count;
+      cartTotalEl.textContent = formatPrice(total);
+
+      // Eventos dos botões do carrinho
+      const actionButtons = cartItemsEl.querySelectorAll("button");
+      actionButtons.forEach((btn) => {
+        const id = parseInt(btn.getAttribute("data-id"), 10);
+        const action = btn.getAttribute("data-action");
+        btn.addEventListener("click", () => {
+          if (action === "minus") changeQty(id, -1);
+          if (action === "plus") changeQty(id, 1);
+          if (action === "remove") removeFromCart(id);
+        });
+      });
+    }
+
+    btnFinalize.addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Seu carrinho está vazio. Adicione alguns produtos antes de finalizar.");
+        return;
+      }
+      const totalText = cartTotalEl.textContent;
+      alert(
+        "Pedido iniciado!\n\n" +
+        "Valor total: " + totalText + "\n\n" +
+        "Agora faça o pagamento via PIX usando a chave exibida na área de pagamento.\n" +
+        "Depois envie o comprovante para o suporte da Loja Tech do Diego."
+      );
+    });
+
+    // Inicialização
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>

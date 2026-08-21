@@ -1,0 +1,19 @@
+<script>
+fetch('produtos.json')
+  .then(response => response.json())
+  .then(produtos => {
+    const container = document.querySelector('.container');
+    produtos.forEach(produto => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <h3>${produto.nome}</h3>
+        <p>Categoria: ${produto.categoria}</p>
+        <p class="price">R$ ${produto.preco.toFixed(2)}</p>
+        <button>Adicionar ao carrinho</button>
+      `;
+      container.appendChild(card);
+    });
+  });
+</script>
+U
